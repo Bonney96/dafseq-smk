@@ -20,9 +20,28 @@ verbatim.
 4. phase_reads      phase by SNP/deletion (per-locus fan-out) -> hap1/hap2/non_phased tracks
 ```
 
-The canonical downstream (single-molecule footprinting: **FiberHMM → fibertools → FiberBrowser**,
-optional **FIRE**) is a later phase in this repo — it is what produces the paper's
-single-molecule fiber plots (the bedGraph/bigWig tracks here are the *ensemble* view).
+## Single-molecule footprinting (Phase 3)
+
+The step-1–4 tracks above are the *ensemble* view (fraction deaminated per position). The
+paper's **single-molecule fiber plots** come from **FiberHMM** footprint calling on the
+deduped Y/R BAM. This is wired as the opt-in `footprint` target:
+
+```
+dedup BAM --(fiberhmm-call --enzyme dddb)--> recalled BAM (ns/nl, as/al, MA/AQ tags)
+          --(fiberhmm-extract)--> footprint / msp / tf / deam BED12 + bigBed  (IGV / FiberBrowser)
+```
+
+```bash
+# after the core run (mkdup BAMs exist), build footprint tracks (conda; FiberHMM is pip-only)
+pixi run snakemake footprint --workflow-profile profiles/footprint \
+    --config samplesheet=config/samplesheet.hoxa.tsv
+```
+
+Outputs land in `results/<sample>/footprint/`: `<sample>.recalled.bam` (per-molecule
+footprint/MSP/TF tags — the fiber-plot source) and `*_footprint.bb / *_msp.bb / *_tf.bb /
+*_deam.bb` (load in IGV or [FiberBrowser](https://fiberseq.github.io/)). See
+[`docs/FOOTPRINTING.md`](docs/FOOTPRINTING.md). FIRE (regulatory-element calling) is a
+future addition.
 
 ## Quick start
 

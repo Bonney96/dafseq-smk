@@ -31,6 +31,15 @@
       ],
       "datasourceTemplate": "conda",
       "registryUrlTemplate": "https://conda.anaconda.org/bioconda"
+    },
+    {
+      "customType": "regex",
+      "description": "Bump pip pins in workflow/envs/*.yaml (lines like '- fiberhmm==2.12.1')",
+      "managerFilePatterns": ["/^workflow/envs/.*\\.ya?ml$/"],
+      "matchStrings": [
+        "-\\s*(?<depName>[a-zA-Z0-9_.-]+)==(?<currentValue>[0-9][^\\s#]*)"
+      ],
+      "datasourceTemplate": "pypi"
     }
   ]
 }

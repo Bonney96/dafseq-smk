@@ -8,6 +8,8 @@ results_*/
 .pixi/
 .apptainer_cache/
 .cache/
+.venv_fiberhmm/
+proto_fiberhmm/
 
 # logs / caches
 *.log

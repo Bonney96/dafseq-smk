@@ -18,3 +18,7 @@ decorated_samplesize: 5000
 benchmark: false
 
 del_overlap_frac: 0.66
+
+footprint:
+  enzyme: dddb
+  call_extra: ""

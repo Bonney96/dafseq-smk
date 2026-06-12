@@ -26,3 +26,10 @@ benchmark: false
 
 # --- phasing --------------------------------------------------------------------------
 del_overlap_frac: 0.66
+
+# --- footprinting (Phase 3: FiberHMM single-molecule footprints) ---
+# Built via the `footprint` target (run with profiles/footprint, --sdm conda); not part of
+# the default `rule all`. enzyme: dddb (DAF-seq DddB) | ddda | hia5 (Fiber-seq).
+footprint:
+  enzyme: dddb
+  call_extra: ""

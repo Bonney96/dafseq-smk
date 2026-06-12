@@ -1,0 +1,15 @@
+# Phase 3 single-molecule footprinting (FiberHMM). FiberHMM is pip-only (PyPI), so it is
+# installed via the pip section; samtools + UCSC bedToBigBed come from bioconda. Run the
+# footprint rules with `--software-deployment-method conda` (profiles/footprint).
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.10
+  - samtools=1.22.1
+  - ucsc-bedtobigbed
+  - numba
+  - pip
+  - pip:
+      - pysam
+      - fiberhmm==2.12.1

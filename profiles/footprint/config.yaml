@@ -1,0 +1,15 @@
+# Footprinting profile (Phase 3). FiberHMM is pip-only, so the footprint rules are deployed
+# via conda (not the apptainer images used by the core pipeline). Run after the core run:
+#   snakemake footprint --workflow-profile profiles/footprint
+# For SLURM, add `executor: slurm` + `default-resources`/`jobs` as in profiles/washu.
+cores: 8
+software-deployment-method:
+  - conda
+conda-frontend: conda
+# Footprinting is a downstream add-on: only (re)build footprint outputs, never disturb the
+# already-validated core outputs (which are deployed via apptainer, a different software env).
+rerun-triggers:
+  - mtime
+printshellcmds: true
+rerun-incomplete: true
+keep-going: true

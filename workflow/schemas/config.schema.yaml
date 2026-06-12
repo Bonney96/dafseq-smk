@@ -43,6 +43,15 @@ properties:
     type: number
     minimum: 0
     maximum: 1
+  footprint:
+    type: object
+    description: FiberHMM single-molecule footprinting (Phase 3).
+    properties:
+      enzyme:
+        type: string
+        enum: [dddb, ddda, hia5]
+      call_extra:
+        type: string
 required:
   - samplesheet
   - ref

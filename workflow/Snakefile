@@ -20,6 +20,7 @@ include: "rules/align.smk"
 include: "rules/dafqc.smk"
 include: "rules/dedup.smk"
 include: "rules/phase.smk"
+include: "rules/footprint.smk"
 
 
 rule all:

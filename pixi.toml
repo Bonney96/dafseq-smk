@@ -12,6 +12,8 @@ platforms = ["linux-64"]
 snakemake-minimal = ">=8.0"
 snakemake-executor-plugin-slurm = "*"
 pandas = "*"
+# conda frontend so `--software-deployment-method conda` works (footprinting rules).
+conda = "*"
 
 [tasks]
 dry = "snakemake -n"
