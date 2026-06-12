@@ -1,0 +1,18 @@
+# Top-level environment that provides the Snakemake that DRIVES this workflow (distinct
+# from DAF-QC-SMK's own pixi env, which supplies its tools). Bootstrap with `pixi install`,
+# then `pixi run snakemake ...` (or `pixi shell`). Container tools are pulled by apptainer
+# (`module load apptainer`); per-rule conda envs are an alternative via `--sdm conda`.
+[project]
+name = "dafseq-smk"
+description = "Snakemake DAF-seq processing toolkit"
+channels = ["conda-forge", "bioconda"]
+platforms = ["linux-64"]
+
+[dependencies]
+snakemake-minimal = ">=8.0"
+snakemake-executor-plugin-slurm = "*"
+pandas = "*"
+
+[tasks]
+dry = "snakemake -n"
+lint = "snakemake --lint"

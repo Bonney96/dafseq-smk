@@ -1,0 +1,10 @@
+# Local execution profile (single machine / interactive node).
+# Tools come from containers via apptainer. /storage2 is bound so cluster FASTQ/reference
+# paths are visible inside the containers.
+cores: 16
+software-deployment-method:
+  - apptainer
+apptainer-args: "--bind /storage2"
+printshellcmds: true
+rerun-incomplete: true
+keep-going: true

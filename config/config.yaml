@@ -1,0 +1,28 @@
+# dafseq-smk configuration. Override any key on the CLI, e.g. --config ref=/path/genome.fa
+# or point at a different sheet with --config samplesheet=config/samplesheet.hoxa.tsv
+
+samplesheet: config/samplesheet.tsv
+outdir: results
+
+# Reference FASTA. Default is the WashU RIS cluster hg38; override elsewhere.
+ref: /storage2/fs1/dspencer/Active/spencerlab/refdata/hg38/sequence/hg38_mgi_patch.fa
+
+# --- DAF-QC-SMK (step 2) --------------------------------------------------------------
+# pixi/bare path uses the pinned submodule (auto-tracked by Renovate); container path
+# (--sdm apptainer -> docker-dafqc) uses the repo + conda envs baked into the image.
+dafqc_repo_pixi: subworkflows/DAF-QC-SMK
+dafqc_repo_container: /opt/DAF-QC-SMK
+conda_prefix_pixi: .snakemake-conda-envs
+conda_prefix_container: /opt/snakemake-conda-envs
+
+# DAF-QC-SMK tunables (passed through to its config.yaml)
+platform: ont
+is_fastq: false
+chimera_cutoff: 0.9
+min_deamination_count: 50
+end_tolerance: 30
+decorated_samplesize: 5000
+benchmark: false
+
+# --- phasing --------------------------------------------------------------------------
+del_overlap_frac: 0.66

@@ -1,0 +1,17 @@
+# WashU RIS SLURM profile. Submits each rule as a SLURM job (partition general-cpu,
+# default account) and runs tool containers via apptainer. Requires `module load apptainer`
+# (and a snakemake with the slurm executor plugin; see the top-level pixi.toml).
+executor: slurm
+default-resources:
+  slurm_partition: general-cpu
+  mem_mb: 8000
+  runtime: 120
+jobs: 30
+max-jobs-per-second: 1
+software-deployment-method:
+  - apptainer
+apptainer-args: "--bind /storage2"
+printshellcmds: true
+rerun-incomplete: true
+keep-going: true
+latency-wait: 60

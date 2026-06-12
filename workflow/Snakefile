@@ -1,0 +1,27 @@
+# dafseq-smk : Snakemake DAF-seq processing toolkit
+#
+#   1) minimap_align    minimap2 + read group         -> {sample}.bam
+#   2) dafqc            DAF-QC-SMK (pinned submodule)  -> {sample}.decorated.reads.bam + QC
+#   3) mark_duplicates  clustering combinatorial dedup -> {sample}.mkdup.bam
+#   4) phase_reads      phase by SNP/deletion (fan-out)-> hap1/hap2/non_phased tracks
+#
+# Faithful Snakemake re-implementation of the validated nf-dafseq pipeline (the frozen
+# regression oracle). The two step-3/4 python scripts are reused verbatim from there.
+from snakemake.utils import min_version
+
+min_version("8.0")
+
+
+configfile: "config/config.yaml"
+
+
+include: "rules/common.smk"
+include: "rules/align.smk"
+include: "rules/dafqc.smk"
+include: "rules/dedup.smk"
+include: "rules/phase.smk"
+
+
+rule all:
+    input:
+        all_targets(),

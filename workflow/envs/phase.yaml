@@ -1,0 +1,11 @@
+# Step 4 (phase_reads) tools for scripts/phase_reads_del.py.
+# Needs pysam + UCSC bedGraphToBigWig. Used under `--software-deployment-method conda`;
+# the dhslab/docker-dafseq image is the apptainer-mode equivalent.
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.10
+  - pysam=0.23.3
+  - ucsc-bedgraphtobigwig
+  - samtools=1.22.1

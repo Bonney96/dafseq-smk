@@ -1,0 +1,74 @@
+# dafseq-smk
+
+A reproducible, containerized **Snakemake** toolkit for processing **DAF-seq** data, built
+to compose and **auto-track the Stergachis Lab** upstream tools
+([DAF-QC-SMK](https://github.com/StergachisLab/DAF-QC-SMK),
+[FiberHMM](https://github.com/fiberseq/FiberHMM),
+[fibertools-rs](https://github.com/fiberseq/fibertools-rs),
+[FIRE](https://github.com/fiberseq/FIRE)).
+
+It is the Snakemake successor to the validated Nextflow `nf-dafseq` pipeline (kept frozen as
+the regression oracle). The science is unchanged — the two core python scripts are reused
+verbatim.
+
+## Pipeline (Phase 1 — core processing)
+
+```
+1. minimap_align    minimap2 map-ont + read group         -> {sample}.bam
+2. dafqc            DAF-QC-SMK (pinned submodule)          -> {sample}.decorated.reads.bam + QC
+3. mark_duplicates  clustering combinatorial dedup         -> {sample}.mkdup.bam
+4. phase_reads      phase by SNP/deletion (per-locus fan-out) -> hap1/hap2/non_phased tracks
+```
+
+The canonical downstream (single-molecule footprinting: **FiberHMM → fibertools → FiberBrowser**,
+optional **FIRE**) is a later phase in this repo — it is what produces the paper's
+single-molecule fiber plots (the bedGraph/bigWig tracks here are the *ensemble* view).
+
+## Quick start
+
+```bash
+module load apptainer                       # tool containers
+pixi install                                # snakemake that drives the workflow
+git submodule update --init --recursive     # pin DAF-QC-SMK
+
+# dry-run, then run locally
+pixi run snakemake -n --workflow-profile profiles/default
+pixi run snakemake    --workflow-profile profiles/default
+
+# on the WashU SLURM cluster
+pixi run snakemake    --workflow-profile profiles/washu
+
+# a different samplesheet (e.g. the HOXA multi-amplicon pool)
+pixi run snakemake --workflow-profile profiles/default \
+    --config samplesheet=config/samplesheet.hoxa.tsv
+```
+
+Software is delivered as containers via apptainer by default (`software-deployment-method:
+apptainer`); per-rule conda envs (`workflow/envs/*.yaml`) are the portable alternative via
+`--software-deployment-method conda`.
+
+## Samplesheet
+
+TSV with columns `sample, fastq, regions, phase_type, phase_value`:
+
+| phase_type | phase_value |
+|---|---|
+| `none` (or empty) | — (no phasing) |
+| `snp` | `chr:pos,ref,alt` |
+| `del` | `chr:start-end` |
+| `multi` | `label=value;label=value;...` (value = snp or del; type inferred by a comma) |
+
+A `multi` pool runs steps 1–3 **once** (DAFQC decoration is pool-level — never split a pool
+per-amplicon) and fans out into one phasing job per locus, named `<sample>.<label>`.
+
+## Reproducibility & auto-update (CI/CD)
+
+Every upstream dependency is pinned, and pins are bumped by **Renovate** PRs that only merge
+when **CI** reproduces the regression numbers (DAF-QC-SMK as a submodule SHA; FiberHMM via
+pip; fibertools-rs via bioconda; FIRE via tag). See `docs/` (handoffs) for the full design.
+
+## Regression oracle
+
+Outputs must match the frozen `nf-dafseq` run exactly:
+MOLM13 GATA2 del **213/331**, 287XL snp **301/151**;
+HOXA_POOL pooled dedup **95/95/304/302/302/611**.

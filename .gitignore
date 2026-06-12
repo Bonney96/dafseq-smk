@@ -1,0 +1,15 @@
+# results / run state
+results/
+results_*/
+.snakemake/
+.snakemake-conda-envs/
+
+# environments
+.pixi/
+.apptainer_cache/
+.cache/
+
+# logs / caches
+*.log
+__pycache__/
+.tests/results/

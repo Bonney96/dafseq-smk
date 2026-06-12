@@ -1,0 +1,25 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+description: One row per DAF-seq sample.
+type: object
+properties:
+  sample:
+    type: string
+    description: Unique sample name (used in all output paths).
+  fastq:
+    type: string
+    description: Path to the input FASTQ.
+  regions:
+    type: string
+    description: Comma-separated chr:start-end target intervals.
+  phase_type:
+    type: string
+    description: snp | del | multi | none (empty allowed).
+  phase_value:
+    type: string
+    description: >-
+      For snp: chr:pos,ref,alt. For del: chr:start-end. For multi:
+      label=value;label=value;... Empty/none when not phasing.
+required:
+  - sample
+  - fastq
+  - regions

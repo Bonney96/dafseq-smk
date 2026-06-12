@@ -1,0 +1,16 @@
+# Step 3 (mark_duplicates) tools for scripts/mark_duplicates.decorated.py.
+# Used under `--software-deployment-method conda`; the dhslab/docker-dafseq image is the
+# apptainer-mode equivalent. CI (Phase 2) will lock exact versions against the oracle.
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.10
+  - pysam=0.23.3
+  - pandas
+  - numpy
+  - scipy
+  - scikit-learn
+  - seaborn
+  - matplotlib
+  - samtools=1.22.1

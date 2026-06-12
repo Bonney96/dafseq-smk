@@ -1,0 +1,9 @@
+# Step 1 (minimap_align) tools. Pins mirror the validated dhslab/docker-dafseq image.
+# Used when running with `--software-deployment-method conda`; the `container:` directive
+# (same image) is used instead under `--software-deployment-method apptainer`.
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - minimap2=2.30
+  - samtools=1.22.1

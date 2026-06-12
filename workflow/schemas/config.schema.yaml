@@ -1,0 +1,55 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+description: dafseq-smk configuration
+type: object
+properties:
+  samplesheet:
+    type: string
+    description: Path to the TSV samplesheet.
+  outdir:
+    type: string
+    default: results
+  ref:
+    type: string
+    description: Path to the reference FASTA (must be indexable; .fai used by DAF-QC-SMK).
+  dafqc_repo_pixi:
+    type: string
+    description: Path to the pinned DAF-QC-SMK submodule (used on the pixi/bare path).
+  dafqc_repo_container:
+    type: string
+    description: Path to DAF-QC-SMK inside the docker-dafqc image.
+  conda_prefix_pixi:
+    type: string
+  conda_prefix_container:
+    type: string
+  platform:
+    type: string
+    enum: [ont, pacbio]
+    default: ont
+  is_fastq:
+    type: boolean
+    default: false
+  chimera_cutoff:
+    type: number
+  min_deamination_count:
+    type: integer
+  end_tolerance:
+    type: integer
+  decorated_samplesize:
+    type: integer
+  benchmark:
+    type: boolean
+    default: false
+  del_overlap_frac:
+    type: number
+    minimum: 0
+    maximum: 1
+required:
+  - samplesheet
+  - ref
+  - platform
+  - is_fastq
+  - chimera_cutoff
+  - min_deamination_count
+  - end_tolerance
+  - decorated_samplesize
+  - del_overlap_frac
