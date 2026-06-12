@@ -1,3 +1,4 @@
 [submodule "subworkflows/DAF-QC-SMK"]
 	path = subworkflows/DAF-QC-SMK
 	url = https://github.com/StergachisLab/DAF-QC-SMK
+	branch = main

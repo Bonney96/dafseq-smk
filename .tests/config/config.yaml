@@ -1,0 +1,20 @@
+# Minimal CI config: exercises samplesheet parsing, schema validation, the DAG, and the
+# multi-locus phasing fan-out via `snakemake -n` / `--lint` — no cluster data or containers.
+samplesheet: .tests/config/samplesheet.tsv
+outdir: .tests/results
+ref: .tests/data/tiny_ref.fa
+
+dafqc_repo_pixi: subworkflows/DAF-QC-SMK
+dafqc_repo_container: /opt/DAF-QC-SMK
+conda_prefix_pixi: .snakemake-conda-envs
+conda_prefix_container: /opt/snakemake-conda-envs
+
+platform: ont
+is_fastq: false
+chimera_cutoff: 0.9
+min_deamination_count: 50
+end_tolerance: 30
+decorated_samplesize: 5000
+benchmark: false
+
+del_overlap_frac: 0.66

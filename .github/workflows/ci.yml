@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  wiring:
+    name: lint + dry-run (.tests)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Snakemake
+        run: |
+          python -m pip install --upgrade pip
+          pip install "snakemake>=8" pandas
+
+      - run: snakemake --version
+
+      # Advisory: surfaces best-practice lints but does not fail the build.
+      - name: snakemake --lint (advisory)
+        continue-on-error: true
+        run: snakemake --lint --workflow-profile none --configfile .tests/config/config.yaml
+
+      # Blocking gate: parsing, schema validation, DAG build, and the multi-locus fan-out.
+      # `--workflow-profile none` disables the auto-discovered apptainer profile (no
+      # container engine on the runner).
+      - name: Dry-run wiring
+        run: snakemake -n --workflow-profile none --configfile .tests/config/config.yaml
+
+      - name: Assert phasing fan-out (snp=1, multi=2, none=0)
+        run: |
+          targets=$(snakemake -n --workflow-profile none \
+            --configfile .tests/config/config.yaml 2>/dev/null \
+            | grep -oE '(TEST_SNP|TEST_MULTI\.[AB])\.filtered_phased\.bam' | sort -u)
+          echo "$targets"
+          n=$(echo "$targets" | grep -c filtered_phased) || true
+          test "$n" -eq 3 || { echo "expected 3 phasing targets, got $n"; exit 1; }

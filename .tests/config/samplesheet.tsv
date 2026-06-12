@@ -1,0 +1,4 @@
+sample	fastq	regions	phase_type	phase_value
+TEST_SNP	.tests/data/reads.fastq	chr3:1-80	snp	chr3:40,C,T
+TEST_NONE	.tests/data/reads.fastq	chr3:1-80	none	none
+TEST_MULTI	.tests/data/reads.fastq	chr7:1-80,chr7:20-90	multi	A=chr7:30,A,G;B=chr7:50-60

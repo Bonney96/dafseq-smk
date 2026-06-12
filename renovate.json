@@ -1,0 +1,36 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", ":dependencyDashboard"],
+  "description": "Auto-track Stergachis Lab upstream + tool pins; CI gates every bump.",
+  "gitSubmodules": {
+    "enabled": true
+  },
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["before 6am on monday"]
+  },
+  "packageRules": [
+    {
+      "description": "DAF-QC-SMK submodule -> follows StergachisLab/DAF-QC-SMK main",
+      "matchManagers": ["git-submodules"],
+      "groupName": "Stergachis upstream (DAF-QC-SMK)"
+    },
+    {
+      "description": "Tool pins in the conda envs",
+      "matchManagers": ["custom.regex"],
+      "groupName": "bioconda tool pins"
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Bump conda/bioconda version pins in workflow/envs/*.yaml (lines like '- pkg=1.2.3')",
+      "managerFilePatterns": ["/^workflow/envs/.*\\.ya?ml$/"],
+      "matchStrings": [
+        "-\\s*(?<depName>[a-z0-9_.-]+)\\s*=\\s*(?<currentValue>[0-9][^\\s#]*)"
+      ],
+      "datasourceTemplate": "conda",
+      "registryUrlTemplate": "https://conda.anaconda.org/bioconda"
+    }
+  ]
+}

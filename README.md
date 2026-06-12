@@ -63,9 +63,12 @@ per-amplicon) and fans out into one phasing job per locus, named `<sample>.<labe
 
 ## Reproducibility & auto-update (CI/CD)
 
-Every upstream dependency is pinned, and pins are bumped by **Renovate** PRs that only merge
-when **CI** reproduces the regression numbers (DAF-QC-SMK as a submodule SHA; FiberHMM via
-pip; fibertools-rs via bioconda; FIRE via tag). See `docs/` (handoffs) for the full design.
+Every upstream dependency is pinned, and pins are bumped by **Renovate** PRs (`renovate.json`)
+that only merge when green — DAF-QC-SMK as a submodule SHA (tracks `main`), tool versions via
+the conda envs, the Snakemake driver via `pixi.lock`; FiberHMM/fibertools/FIRE join in Phase 3.
+CI (`.github/workflows/ci.yml`) lints + dry-runs `.tests/` on every PR; the full oracle
+regression is the cluster gate `scripts/check_regression.sh`. See
+[`docs/AUTO_UPDATE.md`](docs/AUTO_UPDATE.md) for the full design.
 
 ## Regression oracle
 
